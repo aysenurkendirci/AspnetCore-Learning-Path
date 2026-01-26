@@ -1,25 +1,80 @@
 @model LoginViewModel
+<!--
+    Bu view LoginViewModel ile çalışır
+    Email, Password ve RememberMe alanlarını bağlar
+-->
 
 <h2>Login</h2>
+<!-- Sayfa başlığı -->
+
 <hr>
+<!-- Ayırıcı çizgi -->
+
 <form asp-action="Login" method="post">
+    <!--
+        Bu form:
+        - AccountController içindeki
+        - Login (POST) action'ına gider
+        - method="post" → HttpPost Login çalışır
+    -->
+
     <div asp-validation-summary="All" class="text-danger"></div>
+    <!--
+        ModelState içindeki TÜM hatalar burada gösterilir
+        - Email onaylı değil
+        - Şifre yanlış
+        - Hesap kilitli
+        vb.
+    -->
     
     <div class="mb-3">
         <label asp-for="Email"></label>
+        <!--
+            Email alanı için label
+            Model.Email property'sine bağlı
+        -->
+
         <input asp-for="Email" class="form-control">
+        <!--
+            Email input'u
+            - name="Email" otomatik gelir
+            - type="email" olur
+        -->
     </div>
 
-     <div class="mb-3">
+    <div class="mb-3">
         <label asp-for="Password"></label>
+        <!-- Password label -->
+
         <input asp-for="Password" class="form-control">
+        <!--
+            Password input
+            [DataType(DataType.Password)] sayesinde
+            type="password" olur
+        -->
     </div>
 
-     <div class="form-check mb-3">
+    <div class="form-check mb-3">
         <input asp-for="RememberMe" class="form-check-input">
+        <!--
+            RememberMe checkbox
+            true → kalıcı cookie
+            false → tarayıcı kapanınca logout
+        -->
+
         <label asp-for="RememberMe" class="form-check-label"></label>
+        <!-- Checkbox label -->
     </div>
    
     <button type="submit" class="btn btn-primary">Kaydet</button>
+    <!--
+        Formu gönderir
+        → AccountController.Login (POST)
+    -->
+
     <a asp-action="ForgotPassword" class="btn btn-warning">Şifemi Unuttum</a>
+    <!--
+        ForgotPassword (GET) sayfasına gider
+        → /Account/ForgotPassword
+    -->
 </form>

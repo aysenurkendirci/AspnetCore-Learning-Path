@@ -39,12 +39,12 @@ builder.Services.AddAuthentication(x => {
     x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
     x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
 }).AddJwtBearer(x => {
-    x.RequireHttpsMetadata = false;    // sadece güvenli 
+    x.RequireHttpsMetadata = false;    // sadece gï¿½venli 
     x.TokenValidationParameters = new TokenValidationParameters
     {
-        ValidateIssuer = false, // yayýnlayan kisi 
+        ValidateIssuer = false, // yayï¿½nlayan kisi 
         ValidIssuer = "yunusemre.com",  
-        ValidateAudience = false,  // apiyi kim için yaptýk ...
+        ValidateAudience = false,  // apiyi kim iï¿½in yaptï¿½k ...
         ValidAudience = "",
         ValidAudiences = new string[] { "a", "b" },
         ValidateIssuerSigningKey = true,
