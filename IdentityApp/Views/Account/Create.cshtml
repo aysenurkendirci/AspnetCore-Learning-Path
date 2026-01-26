@@ -1,30 +1,84 @@
 @model CreateViewModel
+// Bu view'in hangi ViewModel ile çalıştığını söyler
+// Controller'dan gelen model: CreateViewModel
 
 <h2>Create User</h2>
+<!-- Sayfa başlığı -->
+
 <hr>
+<!-- Görsel ayırıcı çizgi -->
+
 <form asp-controller="Account" asp-action="Create" method="post">
+    <!--
+        Bu form:
+        - AccountController
+        - Create (POST) action'ına gider
+        - method="post" → HttpPost Create çalışır
+    -->
+
     <div asp-validation-summary="All" class="text-danger"></div>
+    <!--
+        ModelState içindeki TÜM hataları burada gösterir
+        - Identity hataları
+        - Validation hataları ([Required], [Compare] vb.)
+    -->
 
     <div class="mb-3">
         <label asp-for="UserName"></label>
+        <!--
+            asp-for="UserName"
+            → Model.UserName property'sine bağlı label üretir
+            → Otomatik olarak "User Name" gibi bir label oluşturur
+        -->
         <input asp-for="UserName" class="form-control">
+        <!--
+            Model.UserName için input üretir
+            name="UserName" ve id="UserName" otomatik gelir
+        -->
     </div>
     
     <div class="mb-3">
         <label asp-for="FullName"></label>
+        <!-- FullName için label -->
         <input asp-for="FullName" class="form-control">
+        <!-- FullName için input -->
     </div>
-     <div class="mb-3">
+
+    <div class="mb-3">
         <label asp-for="Email"></label>
+        <!-- Email için label -->
         <input asp-for="Email" class="form-control">
+        <!--
+            asp-for Email olduğu için:
+            - type="email" olur
+            - tarayıcı email formatını kontrol eder
+        -->
     </div>
-     <div class="mb-3">
+
+    <div class="mb-3">
         <label asp-for="Password"></label>
+        <!-- Password label -->
         <input asp-for="Password" class="form-control">
+        <!--
+            CreateViewModel'de
+            [DataType(DataType.Password)] olduğu için
+            input type="password" olur
+        -->
     </div>
-     <div class="mb-3">
+
+    <div class="mb-3">
         <label asp-for="ConfirmPassword"></label>
+        <!-- Şifre tekrar label -->
         <input asp-for="ConfirmPassword" class="form-control">
+        <!--
+            Password ile aynı mı diye
+            [Compare] attribute'u ModelState'te kontrol eder
+        -->
     </div>
+
     <button type="submit" class="btn btn-primary">Kaydet</button>
+    <!--
+        Formu gönderir
+        → AccountController.Create (POST) çalışır
+    -->
 </form>
