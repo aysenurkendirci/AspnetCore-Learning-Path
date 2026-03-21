@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="01_MainSubjects/01_MainSubjects.csproj" Id="7ff48095-854c-4726-af5c-d4a129bbf878" />
+  <Project Path="02_Veriables/02_Veriables.csproj" Id="2ec95683-23cb-4ba3-baf5-6d6daf6f176b" />
+  <Project Path="03_MakingDecision/03_MakingDecision.csproj" Id="2689ffd9-d55c-4f44-a04a-7990932fb21d" />
+  <Project Path="04_Loops/04_Loops.csproj" Id="c3d7be2a-beda-4c6e-b74f-12c120698dd6" />
+  <Project Path="05_LoopsWithStars/05_LoopsWithStars.csproj" Id="4ff1dfdc-65ac-4c5f-b276-fb2775afea23" />
+  <Project Path="06_Arrays/06_Arrays.csproj" Id="19907b2d-4c6e-4b56-bad7-6922cf71d0e3" />
+  <Project Path="07_ForeachLoops/07_ForeachLoops.csproj" Id="118f6dbf-0ee9-487c-96fd-97dceca61c40" />
+</Solution>
